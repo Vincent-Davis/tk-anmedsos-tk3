@@ -1,0 +1,36 @@
+{
+ "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+ "revision": "3216a57f2a0d9c45a2e6c20157c20c49fb4bf9c7",
+ "n": 12284,
+ "accuracy": 0.7216704656463693,
+ "macro_f1": 0.7239939504883192,
+ "macro_recall": 0.7350605503115837,
+ "per_class_f1": {
+  "negative": 0.7435,
+  "neutral": 0.703,
+  "positive": 0.7255
+ },
+ "confusion_rows_gold_cols_pred": [
+  [
+   3209,
+   706,
+   57
+  ],
+  [
+   1381,
+   3896,
+   660
+  ],
+  [
+   70,
+   545,
+   1760
+  ]
+ ],
+ "majority_baseline": {
+  "label": "neutral",
+  "accuracy": 0.4833116248778899,
+  "macro_f1": 0.217221886833873,
+  "macro_recall": 0.3333333333333333
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "n_docs": 5056,
+ "rule": "Selection rule, fixed before reading topics.\n\n    1. Drop degenerate fits whose largest topic holds more than half of the documents.\n    2. Keep fits with 5-30 topics, a number the researchers can read and label.\n    3. Take the highest mean NPMI; ties go to the lower outlier share.\n    ",
+ "grid": [
+  {
+   "selection": "eom",
+   "min_cluster_size": 15,
+   "min_samples": 10,
+   "topics": 53,
+   "outlier_share": 0.5003955696202531,
+   "largest_topic_share": 0.04074367088607595,
+   "npmi": -0.06657381053673633
+  },
+  {
+   "selection": "eom",
+   "min_cluster_size": 25,
+   "min_samples": 10,
+   "topics": 3,
+   "outlier_share": 0.0,
+   "largest_topic_share": 0.9464003164556962,
+   "npmi": 0.09469736864235952
+  },
+  {
+   "selection": "eom",
+   "min_cluster_size": 40,
+   "min_samples": 10,
+   "topics": 3,
+   "outlier_share": 0.0,
+   "largest_topic_share": 0.9464003164556962,
+   "npmi": 0.09469736864235952
+  },
+  {
+   "selection": "eom",
+   "min_cluster_size": 60,
+   "min_samples": 10,
+   "topics": 3,
+   "outlier_share": 0.0,
+   "largest_topic_share": 0.9464003164556962,
+   "npmi": 0.09469736864235952
+  },
+  {
+   "selection": "eom",
+   "min_cluster_size": 90,
+   "min_samples": 10,
+   "topics": 2,
+   "outlier_share": 0.0,
+   "largest_topic_share": 0.9464003164556962,
+   "npmi": 0.021799850296922926
+  },
+  {
+   "selection": "leaf",
+   "min_cluster_size": 15,
+   "min_samples": 10,
+   "topics": 58,
+   "outlier_share": 0.553995253164557,
+   "largest_topic_share": 0.01977848101265823,
+   "npmi": -0.07227632364819984
+  },
+  {
+   "selection": "leaf",
+   "min_cluster_size": 25,
+   "min_samples": 10,
+   "topics": 38,
+   "outlier_share": 0.5225474683544303,
+   "largest_topic_share": 0.04074367088607595,
+   "npmi": -0.015912171733608295
+  },
+  {
+   "selection": "leaf",
+   "min_cluster_size": 40,
+   "min_samples": 10,
+   "topics": 29,
+   "outlier_share": 0.5276898734177216,
+   "largest_topic_share": 0.04074367088607595,
+   "npmi": -0.00011776850564031686
+  },
+  {
+   "selection": "leaf",
+   "min_cluster_size": 60,
+   "min_samples": 10,
+   "topics": 18,
+   "outlier_share": 0.47132120253164556,
+   "largest_topic_share": 0.0725870253164557,
+   "npmi": 0.03247508920929617
+  },
+  {
+   "selection": "leaf",
+   "min_cluster_size": 90,
+   "min_samples": 10,
+   "topics": 13,
+   "outlier_share": 0.46954113924050633,
+   "largest_topic_share": 0.0725870253164557,
+   "npmi": 0.02353627186315039
+  }
+ ],
+ "chosen": {
+  "selection": "leaf",
+  "min_cluster_size": 60,
+  "min_samples": 10,
+  "topics": 18,
+  "outlier_share": 0.47132120253164556,
+  "largest_topic_share": 0.0725870253164557,
+  "npmi": 0.03247508920929617
+ }
+}

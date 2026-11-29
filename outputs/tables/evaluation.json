@@ -1,0 +1,197 @@
+{
+ "semeval": {
+  "n": 1249,
+  "coverage_valid": 0.9903923138510808,
+  "accuracy": 0.5964771817453963,
+  "macro_f1_3class": 0.5879628681820462,
+  "f_avg_favor_against": 0.6216703296703296,
+  "per_class_f1": {
+   "favor": 0.584,
+   "against": 0.6593406593406593,
+   "none": 0.5205479452054794
+  },
+  "per_target_f_avg": {
+   "Atheism": 0.288578811369509,
+   "Climate Change is a Real Concern": 0.5963040579157934,
+   "Feminist Movement": 0.6790444654683065,
+   "Hillary Clinton": 0.7194719471947195,
+   "Legalization of Abortion": 0.5987654320987654
+  },
+  "confusion": {
+   "labels": [
+    "favor",
+    "against",
+    "none",
+    "invalid"
+   ],
+   "rows_gold_cols_pred": [
+    [
+     146,
+     64,
+     90,
+     4
+    ],
+    [
+     43,
+     390,
+     274,
+     8
+    ],
+    [
+     7,
+     14,
+     209,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "majority_baseline": {
+   "label": "against",
+   "accuracy": 0.5724579663730984,
+   "macro_f1_3class": 0.2427019687712152,
+   "f_avg_favor_against": 0.3640529531568228
+  }
+ },
+ "coverage": {
+  "corpus_main": {
+   "n": 11491,
+   "valid_first_attempt": 11319,
+   "valid_after_retry": 31,
+   "parse_failed": 141,
+   "coverage": 0.9877295274562701,
+   "first_error_types": {
+    "nonliteral_evidence_D": 126,
+    "nonliteral_evidence_A": 46
+   }
+  },
+  "corpus_unconstrained": {
+   "n": 500,
+   "valid_first_attempt": 493,
+   "valid_after_retry": 2,
+   "parse_failed": 5,
+   "coverage": 0.99,
+   "first_error_types": {
+    "nonliteral_evidence_D": 5,
+    "nonliteral_evidence_A": 2
+   }
+  },
+  "corpus_paraphrase": {
+   "n": 1000,
+   "valid_first_attempt": 984,
+   "valid_after_retry": 0,
+   "parse_failed": 16,
+   "coverage": 0.984,
+   "first_error_types": {
+    "nonliteral_evidence_D": 9,
+    "missing_evidence_D": 3,
+    "missing_evidence_A": 3,
+    "nonliteral_evidence_A": 1
+   }
+  },
+  "semeval_stance": {
+   "n": 1249,
+   "valid_first_attempt": 1237,
+   "valid_after_retry": 0,
+   "parse_failed": 12,
+   "coverage": 0.9903923138510808,
+   "first_error_types": {
+    "nonliteral_evidence": 12
+   }
+  }
+ },
+ "format_lock_vs_unconstrained": {
+  "n_both_valid": 495,
+  "relevance": {
+   "agreement": 0.997979797979798,
+   "kappa": 0.9959361607802572
+  },
+  "D": {
+   "agreement": 1.0,
+   "kappa": 1.0
+  },
+  "A": {
+   "agreement": 1.0,
+   "kappa": 1.0
+  },
+  "D_asserted_share": {
+   "a": 0.1797979797979798,
+   "b": 0.1797979797979798
+  },
+  "A_asserted_share": {
+   "a": 0.03636363636363636,
+   "b": 0.03636363636363636
+  }
+ },
+ "prompt_paraphrase": {
+  "n_both_valid": 979,
+  "relevance": {
+   "agreement": 0.9254341164453525,
+   "kappa": 0.8446305390874841
+  },
+  "D": {
+   "agreement": 0.8876404494382022,
+   "kappa": 0.7631812744097675
+  },
+  "A": {
+   "agreement": 0.9734422880490297,
+   "kappa": 0.6677327137206783
+  },
+  "D_asserted_share": {
+   "a": 0.18794688457609807,
+   "b": 0.1787538304392237
+  },
+  "A_asserted_share": {
+   "a": 0.031664964249233915,
+   "b": 0.03472931562819203
+  }
+ },
+ "deberta_nli": {
+  "n_relevant": 5056,
+  "D": {
+   "t0.4": {
+    "kappa": 0.33424233313999374,
+    "agreement": 0.6912579113924051,
+    "nli_share": 0.19244462025316456,
+    "qwen_share": 0.4410601265822785
+   },
+   "t0.5": {
+    "kappa": 0.31701444351078,
+    "agreement": 0.6843354430379747,
+    "nli_share": 0.17919303797468356,
+    "qwen_share": 0.4410601265822785
+   },
+   "t0.6": {
+    "kappa": 0.2972026142013805,
+    "agreement": 0.6764240506329114,
+    "nli_share": 0.16416139240506328,
+    "qwen_share": 0.4410601265822785
+   }
+  },
+  "A": {
+   "t0.4": {
+    "kappa": 0.4158271463079408,
+    "agreement": 0.928006329113924,
+    "nli_share": 0.04054588607594937,
+    "qwen_share": 0.08999208860759493
+   },
+   "t0.5": {
+    "kappa": 0.3926412915982659,
+    "agreement": 0.9278085443037974,
+    "nli_share": 0.035205696202531646,
+    "qwen_share": 0.08999208860759493
+   },
+   "t0.6": {
+    "kappa": 0.36340061255575506,
+    "agreement": 0.9270174050632911,
+    "nli_share": 0.030063291139240507,
+    "qwen_share": 0.08999208860759493
+   }
+  }
+ }
+}

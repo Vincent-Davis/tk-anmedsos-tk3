@@ -1,0 +1,19 @@
+{
+  "protocol_version": "tk2-v1",
+  "published_after": "2025-01-01T00:00:00Z",
+  "published_before": "2026-07-01T00:00:00Z",
+  "queries": ["AI jobs", "AI replacing workers", "AI job displacement", "AI helps workers", "AI productivity at work", "AI future of work"],
+  "orders": ["relevance", "date"],
+  "max_results_per_query_order": 100,
+  "target_videos": 40,
+  "max_videos_per_channel": 4,
+  "minimum_english_comments_per_video": 100,
+  "max_sample_per_video": 400,
+  "comment_window_hours": 720,
+  "language_threshold": 0.8,
+  "seed": 20261027,
+  "max_api_requests": 8000,
+  "max_pages_per_video": 1000,
+  "request_pause_seconds": 0.05,
+  "language_model_url": "https://dl.fbaipublicfiles.com/fasttext/supervised-models/lid.176.bin"
+}

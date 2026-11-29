@@ -1,0 +1,6 @@
+requests>=2.32,<3
+python-dotenv>=1,<2
+pandas>=2.2,<3
+numpy>=1.26,<2
+pyarrow>=17,<20
+fasttext-wheel>=0.9.2,<1

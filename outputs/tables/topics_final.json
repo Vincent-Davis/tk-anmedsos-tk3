@@ -1,0 +1,590 @@
+{
+ "embedding": "sentence-transformers/all-mpnet-base-v2",
+ "embedding_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+ "selection": "leaf",
+ "min_cluster_size": 60,
+ "min_samples": 10,
+ "n_docs": 5056,
+ "npmi_mean": 0.03247508920929617,
+ "npmi_per_topic": [
+  0.042553836854657315,
+  0.03224606586523524,
+  0.04942079490724476,
+  0.18867249729228866,
+  -0.024994072809637037,
+  -0.013806146525963238,
+  -0.009054980577611433,
+  0.015134887859975917,
+  0.06899165241715677,
+  0.031749352538030635,
+  -0.2053750759223324,
+  0.16490339613339028,
+  0.004891810827585455,
+  0.032180212743811776,
+  0.08237631701999952,
+  -0.07589477857123209,
+  0.16503473667715676,
+  0.035521099037574014
+ ],
+ "outlier_share": 0.47132120253164556,
+ "seed_stability": [
+  {
+   "ari_all_docs": 0.7107823621090302,
+   "mean_best_jaccard_top10": 0.7505457505457506
+  },
+  {
+   "ari_all_docs": 0.619061051668718,
+   "mean_best_jaccard_top10": 0.7028465361798696
+  },
+  {
+   "ari_all_docs": 0.7148055945641751,
+   "mean_best_jaccard_top10": 0.7598450931784266
+  },
+  {
+   "ari_all_docs": 0.6916732897936193,
+   "mean_best_jaccard_top10": 0.7660857660857662
+  }
+ ],
+ "topics": [
+  {
+   "topic": -1,
+   "size": 2383,
+   "share": 0.47132120253164556,
+   "words": [],
+   "videos": 40,
+   "profile_share": {
+    "Hanya A": 0.0698,
+    "Hanya D": 0.4689,
+    "Keduanya": 0.012,
+    "Tidak keduanya": 0.4493
+   },
+   "polarity_share": {
+    "negative": 0.5367,
+    "neutral": 0.3613,
+    "positive": 0.102
+   }
+  },
+  {
+   "topic": 0,
+   "size": 367,
+   "share": 0.0725870253164557,
+   "words": [
+    "jobs",
+    "people",
+    "work",
+    "income",
+    "job",
+    "going",
+    "dont",
+    "money",
+    "pay",
+    "need"
+   ],
+   "videos": 33,
+   "profile_share": {
+    "Hanya A": 0.0084,
+    "Hanya D": 0.6218,
+    "Keduanya": 0.0,
+    "Tidak keduanya": 0.3697
+   },
+   "polarity_share": {
+    "negative": 0.703,
+    "neutral": 0.2207,
+    "positive": 0.0763
+   }
+  },
+  {
+   "topic": 1,
+   "size": 325,
+   "share": 0.06428006329113924,
+   "words": [
+    "robots",
+    "robot",
+    "amazon",
+    "work",
+    "dont",
+    "people",
+    "buy",
+    "just",
+    "going",
+    "humanoid"
+   ],
+   "videos": 26,
+   "profile_share": {
+    "Hanya A": 0.0189,
+    "Hanya D": 0.5678,
+    "Keduanya": 0.0032,
+    "Tidak keduanya": 0.4101
+   },
+   "polarity_share": {
+    "negative": 0.5446,
+    "neutral": 0.3723,
+    "positive": 0.0831
+   }
+  },
+  {
+   "topic": 2,
+   "size": 271,
+   "share": 0.0535996835443038,
+   "words": [
+    "ai",
+    "job",
+    "jobs",
+    "replaced",
+    "replaced ai",
+    "engineer",
+    "replace",
+    "ai replace",
+    "engineers",
+    "code"
+   ],
+   "videos": 37,
+   "profile_share": {
+    "Hanya A": 0.0751,
+    "Hanya D": 0.4743,
+    "Keduanya": 0.0158,
+    "Tidak keduanya": 0.4348
+   },
+   "polarity_share": {
+    "negative": 0.3727,
+    "neutral": 0.4871,
+    "positive": 0.1402
+   }
+  },
+  {
+   "topic": 3,
+   "size": 206,
+   "share": 0.04074367088607595,
+   "words": [
+    "lawyers",
+    "legal",
+    "law",
+    "lawyer",
+    "ai",
+    "attorneys",
+    "attorney",
+    "court",
+    "cases",
+    "use"
+   ],
+   "videos": 14,
+   "profile_share": {
+    "Hanya A": 0.209,
+    "Hanya D": 0.3383,
+    "Keduanya": 0.0299,
+    "Tidak keduanya": 0.4229
+   },
+   "polarity_share": {
+    "negative": 0.4903,
+    "neutral": 0.3495,
+    "positive": 0.1602
+   }
+  },
+  {
+   "topic": 4,
+   "size": 190,
+   "share": 0.03757911392405063,
+   "words": [
+    "ai",
+    "knew ai",
+    "ai tools",
+    "knew",
+    "tools",
+    "good",
+    "like",
+    "humans",
+    "stuff",
+    "just"
+   ],
+   "videos": 35,
+   "profile_share": {
+    "Hanya A": 0.0994,
+    "Hanya D": 0.0552,
+    "Keduanya": 0.0055,
+    "Tidak keduanya": 0.8398
+   },
+   "polarity_share": {
+    "negative": 0.5368,
+    "neutral": 0.2579,
+    "positive": 0.2053
+   }
+  },
+  {
+   "topic": 5,
+   "size": 186,
+   "share": 0.036787974683544306,
+   "words": [
+    "people",
+    "ai",
+    "economic",
+    "jobs",
+    "human",
+    "just",
+    "economy",
+    "work",
+    "money",
+    "like"
+   ],
+   "videos": 29,
+   "profile_share": {
+    "Hanya A": 0.0349,
+    "Hanya D": 0.686,
+    "Keduanya": 0.0174,
+    "Tidak keduanya": 0.2616
+   },
+   "polarity_share": {
+    "negative": 0.6505,
+    "neutral": 0.328,
+    "positive": 0.0215
+   }
+  },
+  {
+   "topic": 6,
+   "size": 166,
+   "share": 0.03283227848101266,
+   "words": [
+    "ai",
+    "humans",
+    "human",
+    "world",
+    "people",
+    "humanity",
+    "think",
+    "like",
+    "dont",
+    "good"
+   ],
+   "videos": 31,
+   "profile_share": {
+    "Hanya A": 0.0855,
+    "Hanya D": 0.3553,
+    "Keduanya": 0.0132,
+    "Tidak keduanya": 0.5461
+   },
+   "polarity_share": {
+    "negative": 0.5723,
+    "neutral": 0.3012,
+    "positive": 0.1265
+   }
+  },
+  {
+   "topic": 7,
+   "size": 125,
+   "share": 0.024723101265822785,
+   "words": [
+    "radiologists",
+    "doctors",
+    "ai",
+    "healthcare",
+    "human",
+    "medical",
+    "doctor",
+    "radiologist",
+    "radiology",
+    "better"
+   ],
+   "videos": 20,
+   "profile_share": {
+    "Hanya A": 0.1475,
+    "Hanya D": 0.3443,
+    "Keduanya": 0.0164,
+    "Tidak keduanya": 0.4918
+   },
+   "polarity_share": {
+    "negative": 0.536,
+    "neutral": 0.352,
+    "positive": 0.112
+   }
+  },
+  {
+   "topic": 8,
+   "size": 108,
+   "share": 0.021360759493670885,
+   "words": [
+    "safe",
+    "job",
+    "secure",
+    "engineer",
+    "jobs",
+    "job secure",
+    "job safe",
+    "roles",
+    "jobs safe",
+    "data"
+   ],
+   "videos": 20,
+   "profile_share": {
+    "Hanya A": 0.0,
+    "Hanya D": 0.2981,
+    "Keduanya": 0.0,
+    "Tidak keduanya": 0.7019
+   },
+   "polarity_share": {
+    "negative": 0.3241,
+    "neutral": 0.5278,
+    "positive": 0.1481
+   }
+  },
+  {
+   "topic": 9,
+   "size": 100,
+   "share": 0.01977848101265823,
+   "words": [
+    "jobs",
+    "ai",
+    "demand",
+    "new",
+    "job",
+    "replace",
+    "like",
+    "wont",
+    "ais",
+    "roles"
+   ],
+   "videos": 26,
+   "profile_share": {
+    "Hanya A": 0.2045,
+    "Hanya D": 0.4659,
+    "Keduanya": 0.0568,
+    "Tidak keduanya": 0.2727
+   },
+   "polarity_share": {
+    "negative": 0.37,
+    "neutral": 0.59,
+    "positive": 0.04
+   }
+  },
+  {
+   "topic": 10,
+   "size": 95,
+   "share": 0.018789556962025316,
+   "words": [
+    "humans",
+    "happen",
+    "true",
+    "humanity",
+    "machines",
+    "planet",
+    "hope",
+    "luddites",
+    "useless eaters",
+    "eaters"
+   ],
+   "videos": 27,
+   "profile_share": {
+    "Hanya A": 0.0,
+    "Hanya D": 0.378,
+    "Keduanya": 0.0,
+    "Tidak keduanya": 0.622
+   },
+   "polarity_share": {
+    "negative": 0.6,
+    "neutral": 0.2211,
+    "positive": 0.1789
+   }
+  },
+  {
+   "topic": 11,
+   "size": 91,
+   "share": 0.017998417721518986,
+   "words": [
+    "video",
+    "workflow",
+    "using",
+    "pneumatic",
+    "content",
+    "pneumatic workflow",
+    "youtube",
+    "really",
+    "started using",
+    "videos"
+   ],
+   "videos": 22,
+   "profile_share": {
+    "Hanya A": 0.5111,
+    "Hanya D": 0.1,
+    "Keduanya": 0.0222,
+    "Tidak keduanya": 0.3667
+   },
+   "polarity_share": {
+    "negative": 0.0879,
+    "neutral": 0.1538,
+    "positive": 0.7582
+   }
+  },
+  {
+   "topic": 12,
+   "size": 85,
+   "share": 0.016811708860759493,
+   "words": [
+    "employees",
+    "layoffs",
+    "company",
+    "ai",
+    "firing",
+    "people",
+    "companies",
+    "just",
+    "fired",
+    "laid"
+   ],
+   "videos": 17,
+   "profile_share": {
+    "Hanya A": 0.037,
+    "Hanya D": 0.5062,
+    "Keduanya": 0.0123,
+    "Tidak keduanya": 0.4444
+   },
+   "polarity_share": {
+    "negative": 0.7412,
+    "neutral": 0.2353,
+    "positive": 0.0235
+   }
+  },
+  {
+   "topic": 13,
+   "size": 82,
+   "share": 0.016218354430379747,
+   "words": [
+    "indian",
+    "india",
+    "companies",
+    "service",
+    "based",
+    "indian companies",
+    "company",
+    "govt",
+    "ai",
+    "work"
+   ],
+   "videos": 16,
+   "profile_share": {
+    "Hanya A": 0.026,
+    "Hanya D": 0.5844,
+    "Keduanya": 0.0,
+    "Tidak keduanya": 0.3896
+   },
+   "polarity_share": {
+    "negative": 0.4634,
+    "neutral": 0.4512,
+    "positive": 0.0854
+   }
+  },
+  {
+   "topic": 14,
+   "size": 78,
+   "share": 0.015427215189873418,
+   "words": [
+    "customer",
+    "customer service",
+    "service",
+    "att",
+    "chat",
+    "phone",
+    "chat bots",
+    "human",
+    "bots",
+    "talk"
+   ],
+   "videos": 23,
+   "profile_share": {
+    "Hanya A": 0.0267,
+    "Hanya D": 0.44,
+    "Keduanya": 0.0133,
+    "Tidak keduanya": 0.52
+   },
+   "polarity_share": {
+    "negative": 0.7692,
+    "neutral": 0.141,
+    "positive": 0.0897
+   }
+  },
+  {
+   "topic": 15,
+   "size": 69,
+   "share": 0.013647151898734177,
+   "words": [
+    "ai",
+    "companies",
+    "company",
+    "cost",
+    "money",
+    "like",
+    "use",
+    "doesnt",
+    "actually",
+    "expensive"
+   ],
+   "videos": 21,
+   "profile_share": {
+    "Hanya A": 0.0303,
+    "Hanya D": 0.3333,
+    "Keduanya": 0.0303,
+    "Tidak keduanya": 0.6061
+   },
+   "polarity_share": {
+    "negative": 0.6667,
+    "neutral": 0.2899,
+    "positive": 0.0435
+   }
+  },
+  {
+   "topic": 16,
+   "size": 65,
+   "share": 0.012856012658227849,
+   "words": [
+    "helpful",
+    "super helpful",
+    "super",
+    "tools",
+    "wow",
+    "gonna save",
+    "save time",
+    "look super",
+    "tools look",
+    "gonna"
+   ],
+   "videos": 8,
+   "profile_share": {
+    "Hanya A": 0.5085,
+    "Hanya D": 0.0,
+    "Keduanya": 0.0,
+    "Tidak keduanya": 0.4915
+   },
+   "polarity_share": {
+    "negative": 0.0154,
+    "neutral": 0.0154,
+    "positive": 0.9692
+   }
+  },
+  {
+   "topic": 17,
+   "size": 64,
+   "share": 0.012658227848101266,
+   "words": [
+    "replace",
+    "ai",
+    "ai replace",
+    "replaced",
+    "replaced ai",
+    "people",
+    "humans",
+    "replacing",
+    "better",
+    "replace people"
+   ],
+   "videos": 23,
+   "profile_share": {
+    "Hanya A": 0.1864,
+    "Hanya D": 0.4576,
+    "Keduanya": 0.0,
+    "Tidak keduanya": 0.3559
+   },
+   "polarity_share": {
+    "negative": 0.2969,
+    "neutral": 0.5469,
+    "positive": 0.1562
+   }
+  }
+ ]
+}

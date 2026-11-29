@@ -1,0 +1,366 @@
+{
+ "descriptive": {
+  "widths": [
+   4300,
+   4480
+  ],
+  "rows": [
+   [
+    "Ukuran",
+    "Nilai"
+   ],
+   [
+    "Komentar / video / kanal",
+    "11.491 / 40 / 40"
+   ],
+   [
+    "Komentar per video (min–median–maks)",
+    "106–285,5–400"
+   ],
+   [
+    "Video yang mencapai batas 400 komentar",
+    "16"
+   ],
+   [
+    "Video dampak pekerjaan / penggunaan profesional",
+    "35 / 5"
+   ],
+   [
+    "Median jeda posting sejak unggah",
+    "62,6 jam"
+   ],
+   [
+    "Komentar dalam 24 jam / 7 hari pertama",
+    "35,5% / 70,1%"
+   ],
+   [
+    "Median jumlah kata (Q1–Q3)",
+    "18 (9–37)"
+   ],
+   [
+    "Komentar tanpa suka / tanpa balasan",
+    "71,0% / 84,0%"
+   ],
+   [
+    "Porsi suka pada 1% komentar teratas",
+    "75,3%"
+   ],
+   [
+    "Baris dengan teks berulang (di luar salinan pertama)",
+    "185"
+   ]
+  ]
+ },
+ "benchmark": {
+  "widths": [
+   2600,
+   1400,
+   1550,
+   1615,
+   1615
+  ],
+  "rows": [
+   [
+    "Model dan benchmark",
+    "n",
+    "Akurasi",
+    "Macro-F1",
+    "Metrik resmi"
+   ],
+   [
+    "Qwen3-8B, SemEval-2016 T6",
+    "1.249",
+    "0,596",
+    "0,588",
+    "F_avg 0,622"
+   ],
+   [
+    "Baseline mayoritas (against)",
+    "1.249",
+    "0,572",
+    "0,243",
+    "F_avg 0,364"
+   ],
+   [
+    "RoBERTa, TweetEval sentimen",
+    "12.284",
+    "0,722",
+    "0,724",
+    "Macro-recall 0,735"
+   ],
+   [
+    "Baseline mayoritas (neutral)",
+    "12.284",
+    "0,483",
+    "0,217",
+    "Macro-recall 0,333"
+   ]
+  ]
+ },
+ "rq12": {
+  "widths": [
+   3400,
+   3180,
+   2200
+  ],
+  "rows": [
+   [
+    "Ukuran",
+    "Bobot setara video [IK 95%]",
+    "Gabungan komentar"
+   ],
+   [
+    "Penegasan D",
+    "43,1% [38,2%; 47,5%]",
+    "46,1%"
+   ],
+   [
+    "Penegasan A",
+    "10,0% [6,4%; 14,2%]",
+    "9,5%"
+   ],
+   [
+    "Profil Hanya D (n = 2.149)",
+    "42,1% [37,3%; 46,6%]",
+    "44,9%"
+   ],
+   [
+    "Profil Hanya A (n = 396)",
+    "9,0% [5,5%; 13,0%]",
+    "8,3%"
+   ],
+   [
+    "Profil Keduanya (n = 57)",
+    "1,0% [0,7%; 1,5%]",
+    "1,2%"
+   ],
+   [
+    "Profil Tidak keduanya (n = 2.184)",
+    "47,9% [44,6%; 51,2%]",
+    "45,6%"
+   ]
+  ]
+ },
+ "rq12_context": {
+  "widths": [
+   3000,
+   2890,
+   2890
+  ],
+  "rows": [
+   [
+    "Ukuran (bobot setara video)",
+    "Dampak pekerjaan (35 video, n = 4.369)",
+    "Penggunaan AI profesional (5 video, n = 417)"
+   ],
+   [
+    "Penegasan D",
+    "46,4%",
+    "19,8%"
+   ],
+   [
+    "Penegasan A",
+    "6,3%",
+    "35,7%"
+   ],
+   [
+    "Profil Hanya D",
+    "45,4%",
+    "19,1%"
+   ],
+   [
+    "Profil Hanya A",
+    "5,3%",
+    "35,0%"
+   ],
+   [
+    "Profil Keduanya",
+    "1,1%",
+    "0,7%"
+   ],
+   [
+    "Profil Tidak keduanya",
+    "48,3%",
+    "45,2%"
+   ]
+  ]
+ },
+ "consistency": {
+  "widths": [
+   3300,
+   1000,
+   4480
+  ],
+  "rows": [
+   [
+    "Pemeriksaan",
+    "n",
+    "Hasil"
+   ],
+   [
+    "Coverage keluaran valid (korpus)",
+    "11.491",
+    "98,77%; diulang 172, gagal 141"
+   ],
+   [
+    "Terkunci vs. tidak terkunci",
+    "495",
+    "κ relevansi 1,00; κ D 1,00; κ A 1,00"
+   ],
+   [
+    "Prompt beku vs. parafrase",
+    "979",
+    "κ relevansi 0,84; κ D 0,76; κ A 0,67"
+   ],
+   [
+    "Qwen vs. DeBERTa NLI (ambang 0,5)",
+    "5.056",
+    "κ D 0,32; κ A 0,39"
+   ]
+  ]
+ },
+ "topics": {
+  "widths": [
+   2600,
+   1150,
+   3030,
+   1000,
+   1000
+  ],
+  "rows": [
+   [
+    "Topik (label peneliti)",
+    "Komentar",
+    "Kata representatif",
+    "Hanya D",
+    "Hanya A"
+   ],
+   [
+    "Pengangguran massal, pendapatan, dan UBI",
+    "367",
+    "jobs, people, work, income, job",
+    "62%",
+    "1%"
+   ],
+   [
+    "Robot dan otomasi gudang (Amazon, humanoid)",
+    "325",
+    "robots, robot, amazon, work, dont",
+    "57%",
+    "2%"
+   ],
+   [
+    "Nasib insinyur perangkat lunak dan pemrogram",
+    "271",
+    "ai, job, jobs, replaced, replaced ai",
+    "47%",
+    "8%"
+   ],
+   [
+    "Profesi hukum dan pengacara",
+    "206",
+    "lawyers, legal, law, lawyer, ai",
+    "34%",
+    "21%"
+   ],
+   [
+    "Reaksi singkat umum tentang AI",
+    "190",
+    "ai, knew ai, ai tools, knew, tools",
+    "6%",
+    "10%"
+   ],
+   [
+    "Dampak ekonomi makro dan nilai kerja manusia",
+    "186",
+    "people, ai, economic, jobs, human",
+    "69%",
+    "3%"
+   ],
+   [
+    "AI dan masa depan umat manusia",
+    "166",
+    "ai, humans, human, world, people",
+    "36%",
+    "9%"
+   ],
+   [
+    "Tenaga kesehatan dan radiologi",
+    "125",
+    "radiologists, doctors, ai, healthcare, human",
+    "34%",
+    "15%"
+   ],
+   [
+    "Pertanyaan \"pekerjaan apa yang aman?\"",
+    "108",
+    "safe, job, secure, engineer, jobs",
+    "30%",
+    "0%"
+   ],
+   [
+    "Ringkasan video dan debat penciptaan kerja baru",
+    "100",
+    "jobs, ai, demand, new, job",
+    "47%",
+    "20%"
+   ],
+   [
+    "Pesimisme eksistensial dan ketimpangan",
+    "95",
+    "humans, happen, true, humanity, machines",
+    "38%",
+    "0%"
+   ],
+   [
+    "Pemakaian AI untuk konten dan alur kerja (termasuk promosi alat)",
+    "91",
+    "video, workflow, using, pneumatic, content",
+    "10%",
+    "51%"
+   ],
+   [
+    "PHK dan perilaku perusahaan",
+    "85",
+    "employees, layoffs, company, ai, firing",
+    "51%",
+    "4%"
+   ],
+   [
+    "Industri layanan TI India",
+    "82",
+    "indian, india, companies, service, based",
+    "58%",
+    "3%"
+   ],
+   [
+    "Layanan pelanggan dan chatbot",
+    "78",
+    "customer, customer service, service, att, chat",
+    "44%",
+    "3%"
+   ],
+   [
+    "Biaya dan keputusan bisnis adopsi AI",
+    "69",
+    "ai, companies, company, cost, money",
+    "33%",
+    "3%"
+   ],
+   [
+    "Pujian singkat untuk alat AI",
+    "65",
+    "helpful, super helpful, super, tools, wow",
+    "0%",
+    "51%"
+   ],
+   [
+    "Klaim umum \"AI (tidak) bisa menggantikan\"",
+    "64",
+    "replace, ai, ai replace, replaced, replaced ai",
+    "46%",
+    "19%"
+   ]
+  ]
+ }
+}

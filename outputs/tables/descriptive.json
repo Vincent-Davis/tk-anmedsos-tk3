@@ -1,0 +1,75 @@
+{
+ "dataset": {
+  "comments": 11491,
+  "videos": 40,
+  "channels": 40,
+  "per_video_min": 106,
+  "per_video_median": 285.5,
+  "per_video_max": 400,
+  "videos_at_cap_400": 16,
+  "context_videos": {
+   "Dampak pekerjaan": 35,
+   "Penggunaan profesional": 5
+  },
+  "context_comments": {
+   "Dampak pekerjaan": 10187,
+   "Penggunaan profesional": 1304
+  },
+  "rows_in_repeated_text_groups": 289,
+  "extra_rows_beyond_first_copy": 185
+ },
+ "temporal": {
+  "upload_month_videos": {
+   "2025-02": 1,
+   "2025-03": 1,
+   "2025-05": 2,
+   "2025-06": 2,
+   "2025-08": 3,
+   "2025-09": 2,
+   "2025-10": 5,
+   "2026-01": 1,
+   "2026-02": 3,
+   "2026-03": 2,
+   "2026-04": 1,
+   "2026-05": 14,
+   "2026-06": 3
+  },
+  "delay_hours_median": 62.56861111111111,
+  "share_within_24h": 0.35453833434862064,
+  "share_within_72h": 0.5290227134279001,
+  "share_within_7d": 0.7014185014359063,
+  "video_median_share_within_24h": 0.3685988807940027
+ },
+ "content": {
+  "words_median": 18.0,
+  "words_p25": 9.0,
+  "words_p75": 37.0,
+  "words_p90": 70.0,
+  "share_5_words_or_less": 0.08937429292489775,
+  "share_over_100_words": 0.050300234966495515
+ },
+ "engagement": {
+  "like_count": {
+   "share_zero": 0.7104690627447567,
+   "median": 0.0,
+   "mean": 12.187102950134888,
+   "p90": 4.0,
+   "p99": 210.20000000000073,
+   "max": 19286.0,
+   "top1pct_share_of_total": 0.7532454549349481
+  },
+  "total_reply_count": {
+   "share_zero": 0.8399617091636933,
+   "median": 0.0,
+   "mean": 0.8625881124358193,
+   "p90": 1.0,
+   "p99": 15.0,
+   "max": 377.0,
+   "top1pct_share_of_total": 0.5734463276836158
+  },
+  "spearman_delay_likes": {
+   "rho": -0.2362779967453643,
+   "p": 1.5161511348961666e-145
+  }
+ }
+}

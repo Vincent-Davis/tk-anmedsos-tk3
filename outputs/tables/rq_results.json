@@ -1,0 +1,282 @@
+{
+ "flow": {
+  "corpus": 11491,
+  "valid": 11350,
+  "parse_failed": 141,
+  "relevance": {
+   "irrelevant": 6289,
+   "relevant": 5056,
+   "uncertain": 5
+  },
+  "relevant": 5056,
+  "analyzable": 4786,
+  "analyzable_videos": 40,
+  "relevant_share_by_context": {
+   "labour_impact": 0.4579,
+   "professional_ai_use": 0.3483
+  },
+  "relevant_share_video_min_max": [
+   0.10091743119266056,
+   0.7172995780590717
+  ]
+ },
+ "rq1": {
+  "status_among_relevant": {
+   "D": {
+    "asserted": 2230,
+    "not_expressed": 1743,
+    "denied": 900,
+    "uncertain": 183
+   },
+   "A": {
+    "not_expressed": 4466,
+    "asserted": 455,
+    "uncertain": 133,
+    "denied": 2
+   }
+  },
+  "D_asserted": {
+   "video_weighted": 0.43109996258616146,
+   "ci95": [
+    0.382188439321121,
+    0.47501685249503595
+   ],
+   "pooled": 0.4609277058086084,
+   "video_range": [
+    0.01,
+    0.6863905325443787
+   ]
+  },
+  "A_asserted": {
+   "video_weighted": 0.10003788633569077,
+   "ci95": [
+    0.06431611672512327,
+    0.14248153845923814
+   ],
+   "pooled": 0.0946510656080234,
+   "video_range": [
+    0.0,
+    0.54
+   ]
+  }
+ },
+ "rq2": {
+  "Hanya D": {
+   "n": 2149,
+   "pooled": 0.44901796907647307,
+   "video_weighted": 0.42080773109931496,
+   "ci95": [
+    0.37331705057823816,
+    0.4658036466467091
+   ],
+   "videos_with_any": 40
+  },
+  "Hanya A": {
+   "n": 396,
+   "pooled": 0.082741328875888,
+   "video_weighted": 0.08974565484884423,
+   "ci95": [
+    0.055000222053860785,
+    0.12978506559673264
+   ],
+   "videos_with_any": 37
+  },
+  "Keduanya": {
+   "n": 57,
+   "pooled": 0.011909736732135395,
+   "video_weighted": 0.010292231486846552,
+   "ci95": [
+    0.006654818475336613,
+    0.014528834402393002
+   ],
+   "videos_with_any": 24
+  },
+  "Tidak keduanya": {
+   "n": 2184,
+   "pooled": 0.45633096531550355,
+   "video_weighted": 0.4791543825649943,
+   "ci95": [
+    0.4458557288036913,
+    0.5124147399733876
+   ],
+   "videos_with_any": 40
+  }
+ },
+ "rq12_by_context": {
+  "labour_impact": {
+   "videos": 35,
+   "n": 4369,
+   "D_asserted": 0.46443252447782246,
+   "A_asserted": 0.06335105213013195,
+   "Hanya D": 0.45366328432334596,
+   "Hanya A": 0.05258181197565551,
+   "Keduanya": 0.010769240154476455,
+   "Tidak keduanya": 0.48298566354652217
+  },
+  "professional_ai_use": {
+   "videos": 5,
+   "n": 417,
+   "D_asserted": 0.197772029344535,
+   "A_asserted": 0.3568457257746024,
+   "Hanya D": 0.19081885853109778,
+   "Hanya A": 0.34989255496116517,
+   "Keduanya": 0.006953170813437212,
+   "Tidak keduanya": 0.45233541569429975
+  }
+ },
+ "rq12_without_repeated_text": {
+  "n": 4739,
+  "D_asserted": 0.43174883806918823,
+  "A_asserted": 0.0988711643502951,
+  "Hanya D": 0.4216154646493126,
+  "Hanya A": 0.08873779093041942,
+  "Keduanya": 0.010133373419875682,
+  "Tidak keduanya": 0.4795133710003924
+ },
+ "rq3": {
+  "observed_both": 57,
+  "expected_both_within_video": 167.35123739001557,
+  "obs_exp_ratio": 0.3406010071330414,
+  "obs_exp_ratio_ci95": [
+   0.27208160032375334,
+   0.4107392808702464
+  ],
+  "P_A_given_D": 0.025838621940163193,
+  "P_A_given_notD": 0.15348837209302327,
+  "main": {
+   "beta": -0.09460689384359976,
+   "ci95": [
+    -0.12355148474241012,
+    -0.06845503109011523
+   ],
+   "bootstrap_ok": 10000
+  },
+  "sensitivity": {
+   "comment_weighted": -0.10480349167283305,
+   "video_FE_only_no_controls": -0.08906570415461186,
+   "without_repeated_text": -0.09618684226016226,
+   "leave_one_video_out_min": -0.09789102626297311,
+   "leave_one_video_out_max": -0.08816461891484617,
+   "leave_one_video_out_sign_flips": 0,
+   "context_labour_impact": {
+    "beta": -0.08061737110924883,
+    "videos": 35,
+    "n": 4369,
+    "ci95": [
+     -0.10530080506293389,
+     -0.05699946309496433
+    ]
+   },
+   "context_professional_ai_use": {
+    "beta": -0.284488112281427,
+    "videos": 5,
+    "n": 417,
+    "ci95": null
+   }
+  }
+ },
+ "polarity": {
+  "crosstab_row_share": {
+   "Hanya A": {
+    "negative": 0.1742,
+    "neutral": 0.4015,
+    "positive": 0.4242
+   },
+   "Hanya D": {
+    "negative": 0.6426,
+    "neutral": 0.3001,
+    "positive": 0.0572
+   },
+   "Keduanya": {
+    "negative": 0.193,
+    "neutral": 0.5614,
+    "positive": 0.2456
+   },
+   "Relevan, status tidak pasti": {
+    "negative": 0.3519,
+    "neutral": 0.5185,
+    "positive": 0.1296
+   },
+   "Relevansi tidak pasti": {
+    "negative": 0.2,
+    "neutral": 0.8,
+    "positive": 0.0
+   },
+   "Tidak keduanya": {
+    "negative": 0.5078,
+    "neutral": 0.3526,
+    "positive": 0.1397
+   },
+   "Tidak relevan": {
+    "negative": 0.446,
+    "neutral": 0.3637,
+    "positive": 0.1903
+   }
+  },
+  "counts": {
+   "Hanya A": {
+    "negative": 69,
+    "neutral": 159,
+    "positive": 168
+   },
+   "Hanya D": {
+    "negative": 1381,
+    "neutral": 645,
+    "positive": 123
+   },
+   "Keduanya": {
+    "negative": 11,
+    "neutral": 32,
+    "positive": 14
+   },
+   "Relevan, status tidak pasti": {
+    "negative": 95,
+    "neutral": 140,
+    "positive": 35
+   },
+   "Relevansi tidak pasti": {
+    "negative": 1,
+    "neutral": 4,
+    "positive": 0
+   },
+   "Tidak keduanya": {
+    "negative": 1109,
+    "neutral": 770,
+    "positive": 305
+   },
+   "Tidak relevan": {
+    "negative": 2805,
+    "neutral": 2287,
+    "positive": 1197
+   }
+  },
+  "cramers_v_profiles": 0.23906084496957292,
+  "chi2_p": 6.134221056865968e-115
+ },
+ "engagement_by_profile": {
+  "Hanya A": {
+   "n": 396,
+   "likes_median": 0.0,
+   "likes_zero_share": 0.6288,
+   "replies_zero_share": 0.8308
+  },
+  "Hanya D": {
+   "n": 2149,
+   "likes_median": 0.0,
+   "likes_zero_share": 0.7236,
+   "replies_zero_share": 0.8195
+  },
+  "Keduanya": {
+   "n": 57,
+   "likes_median": 0.0,
+   "likes_zero_share": 0.6842,
+   "replies_zero_share": 0.8596
+  },
+  "Tidak keduanya": {
+   "n": 2184,
+   "likes_median": 0.0,
+   "likes_zero_share": 0.6886,
+   "replies_zero_share": 0.8109
+  }
+ }
+}
