@@ -7,7 +7,8 @@ Kode analisis Tugas Kelompok 3 Analitika Media Sosial (CSIE604284), Fakultas Ilm
 3. polaritas sentimen tiga kelas dengan RoBERTa sebagai pembanding;
 4. estimasi RQ1–RQ3 dengan bobot setara per video dan bootstrap atas video;
 5. pemodelan topik BERTopic pada komentar relevan;
-6. evaluasi tanpa label acuan korpus, yaitu benchmark berlabel manusia ditambah pemeriksaan konsistensi.
+6. perbandingan empat keluarga metode (leksikon VADER, TF-IDF + Logistic Regression, RoBERTa/DeBERTa, dan Qwen3-8B) pada benchmark stance dan sentimen berlabel manusia;
+7. validasi keluaran prompt dan uji ketahanan RQ3 dengan definisi serta pengklasifikasi lain, karena korpus tidak memiliki label acuan.
 
 Laporan akhir ada di `outputs/report/`.
 
@@ -17,7 +18,7 @@ Laporan akhir ada di `outputs/report/`.
 collection/   pengumpul komentar YouTube (YouTube Data API v3) yang menghasilkan korpus
 analysis/     skrip analisis lokal, dijalankan berurutan (lihat di bawah)
 kaggle/       generator notebook Kaggle untuk inferensi Qwen3-8B dengan vLLM di 2x NVIDIA T4
-prompts/      prompt beku D/A, prompt parafrase, dan prompt stance SemEval
+prompts/      prompt beku D/A, prompt parafrase, prompt stance SemEval, dan prompt sentimen TweetEval
 report/       sumber laporan (report.md, references.json) dan pembangun DOCX/PDF
 outputs/      tabel agregat (JSON), gambar, dan laporan; tidak ada data per komentar
 docs/adr/     catatan keputusan metodologis
@@ -63,7 +64,7 @@ export TK3_CORPUS_DIR="$PWD/collection/data/run-001/processed"
 
 ```bash
 cd analysis
-python fetch_benchmarks.py   # uji TweetEval: stance SemEval-2016 T6 dan sentimen SemEval-2017 T4
+python fetch_benchmarks.py   # split latih, validation, dan uji TweetEval: stance SemEval-2016 T6 dan sentimen SemEval-2017 T4
 python descriptive.py        # tabel dan gambar deskriptif
 python polarity.py           # RoBERTa: benchmark sentimen dan polaritas korpus
 python nli.py                # DeBERTa NLI: model pembanding untuk pemeriksaan kesesuaian
@@ -87,13 +88,23 @@ kaggle kernels output <akun-kaggle>/tk3-qwen-stance -p ../data/qwen
 
 Notebook menulis empat berkas JSONL dan `run_meta.json`: benchmark SemEval, korpus utama, 500 komentar tanpa penguncian format, dan 1.000 komentar dengan prompt parafrase.
 
+Untuk perbandingan metode, Qwen juga dijalankan zero-shot pada set uji sentimen TweetEval dengan notebook terpisah:
+
+```bash
+python ../kaggle/build_qwen_notebook.py sentiment <akun-kaggle>
+kaggle kernels push -p ../kaggle/tk3-qwen-sentiment -t 7200
+kaggle kernels output <akun-kaggle>/tk3-qwen-sentiment -p ../data/qwen
+```
+
 ### 4. Analisis dan laporan
 
 ```bash
 python evaluate.py           # benchmark, coverage, dan pemeriksaan konsistensi
+python compare_methods.py    # VADER, TF-IDF + LR, RoBERTa, DeBERTa NLI, dan Qwen pada benchmark yang sama
 python rq.py                 # RQ1–RQ3 beserta analisis sensitivitas
+python rq3_robustness.py     # RQ3 dengan definisi "D disebut" dan label DeBERTa NLI; menggambar fig_rq3_specs.png
 python topics.py grid        # pilih min_cluster_size dari NPMI dan proporsi outlier
-python topics.py final 40    # model akhir dengan lima seed (angka sesuai pilihan grid)
+python topics.py final       # model akhir dengan konfigurasi pilihan grid dan lima seed
 python make_tables.py        # tabel laporan
 python ../report/build_report.py
 ```

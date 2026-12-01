@@ -27,6 +27,7 @@ TARGETS = {
     "stance_hillary": "Hillary Clinton",
 }
 STANCE_LABELS = {0: "none", 1: "against", 2: "favor"}
+SENTIMENT_LABELS = {0: "negative", 1: "neutral", 2: "positive"}
 
 
 def sha256(path: Path) -> str:
@@ -49,6 +50,11 @@ def main(owner: str) -> None:
         frames.append(frame[["bench_id", "target", "text", "gold"]])
     pd.concat(frames).to_csv(OUT / "semeval_stance_test.csv", index=False)
 
+    sent = pd.read_parquet(next((BENCH / "sentiment").glob("test-*.parquet")))
+    sent["bench_id"] = [f"sentiment-{i:05d}" for i in range(len(sent))]
+    sent["gold"] = sent["label"].map(SENTIMENT_LABELS)
+    sent[["bench_id", "text", "gold"]].to_csv(OUT / "tweeteval_sentiment_test.csv", index=False)
+
     rng = np.random.default_rng(SEED)
     ids = corpus.comment_id.to_numpy()
     samples = {
@@ -66,6 +72,7 @@ def main(owner: str) -> None:
         "seed": SEED,
         "corpus_rows": len(corpus),
         "semeval_rows": int(sum(len(f) for f in frames)),
+        "sentiment_rows": len(sent),
         "files": {p.relative_to(OUT).as_posix(): sha256(p)
                   for p in sorted(OUT.rglob("*")) if p.is_file() and p.name != "tk3_inputs_marker.json"
                   and p.name != "dataset-metadata.json"},

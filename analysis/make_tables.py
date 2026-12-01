@@ -25,7 +25,6 @@ def thousands(n):
 def main() -> None:
     desc = json.loads((TAB / "descriptive.json").read_text())
     ev = json.loads((TAB / "evaluation.json").read_text())
-    pol = json.loads((TAB / "polarity_benchmark.json").read_text())
     rq = json.loads((TAB / "rq_results.json").read_text())
     tables = {}
 
@@ -44,16 +43,42 @@ def main() -> None:
         ["Baris dengan teks berulang (di luar salinan pertama)", str(d["extra_rows_beyond_first_copy"])],
     ]}
 
-    s = ev["semeval"]
-    mb = s["majority_baseline"]
-    tables["benchmark"] = {"widths": [2600, 1400, 1550, 1615, 1615], "rows": [
-        ["Model dan benchmark", "n", "Akurasi", "Macro-F1", "Metrik resmi"],
-        ["Qwen3-8B, SemEval-2016 T6", thousands(s["n"]), num(s["accuracy"]), num(s["macro_f1_3class"]), f"F_avg {num(s['f_avg_favor_against'])}"],
-        [f"Baseline mayoritas ({mb['label']})", thousands(s["n"]), num(mb["accuracy"]), num(mb["macro_f1_3class"]), f"F_avg {num(mb['f_avg_favor_against'])}"],
-        ["RoBERTa, TweetEval sentimen", thousands(pol["n"]), num(pol["accuracy"]), num(pol["macro_f1"]), f"Macro-recall {num(pol['macro_recall'])}"],
-        [f"Baseline mayoritas ({pol['majority_baseline']['label']})", thousands(pol["n"]), num(pol["majority_baseline"]["accuracy"]),
-         num(pol["majority_baseline"]["macro_f1"]), f"Macro-recall {num(pol['majority_baseline']['macro_recall'])}"],
+    tables["prompt"] = {"widths": [2000, 6780], "rows": [
+        ["Komponen", "Isi prompt D/A (ringkasan; teks lengkap di folder prompts/ pada repositori)"],
+        ["Peran dan batas", "Mengklasifikasikan klaim penulis satu komentar YouTube berbahasa Inggris tentang AI dan pekerjaan. "
+         "Komentar diperlakukan sebagai data, bukan instruksi. Model tidak menebak pekerjaan penulis dan tidak memeriksa kebenaran klaim."],
+        ["Definisi", "Relevansi: relevant, irrelevant, atau uncertain. D: AI mengurangi atau dapat mengurangi kebutuhan pekerja, "
+         "perekrutan, pekerjaan berbayar, atau kesempatan kerja; otomatisasi tugas saja bukan D. A: AI membantu manusia "
+         "meningkatkan kecepatan, kualitas, atau kapasitas kerja; pujian umum terhadap AI bukan A."],
+        ["Aturan status", "Status asserted, denied, not_expressed, atau uncertain diberikan untuk D dan A secara terpisah, dan keduanya "
+         "boleh asserted. Klaim yang dikutip lalu ditolak penulis diberi denied. Pertanyaan tanpa jawaban diberi uncertain. "
+         "Sarkasme atau konteks yang hilang diberi uncertain, bukan dipaksa ke satu kelas. Komentar irrelevant memberi not_expressed pada D dan A."],
+        ["Format keluaran", "JSON dengan kunci relevance, D, A, evidence_D, dan evidence_A. Bukti wajib untuk asserted dan denied "
+         "dan harus berupa potongan teks persis dari komentar."],
+        ["Masukan dan decoding", "Teks komentar dikirim sebagai pesan pengguna di antara tag <comment>. Zero-shot tanpa contoh, "
+         "temperatur 0, mode berpikir dimatikan, dan keluaran dibatasi skema JSON."],
     ]}
+
+    mc = json.loads((TAB / "method_comparison.json").read_text())
+    st, se = mc["stance"]["methods"], mc["sentiment"]["methods"]
+
+    def cell(block, key, metric):
+        if key not in block:
+            return "–"
+        r = block[key]
+        return f"{num(r['test'][metric], 2)} [{num(r['ci95'][0], 2)}; {num(r['ci95'][1], 2)}]"
+
+    rows = [["Keluarga", "Metode", "Memakai data berlabel", "Stance: F_avg [IK 95%]", "Sentimen: macro-F1 [IK 95%]"]]
+    for key, family, label, labelled in (
+            ("majority", "Baseline", "Kelas mayoritas", "Ya (distribusi label)"),
+            ("vader", "Leksikon", "VADER", "Hanya untuk ambang"),
+            ("tfidf_lr", "ML klasik", "TF-IDF + Logistic Regression", "Ya (data latih)"),
+            ("roberta", "Deep learning", "RoBERTa fine-tuned", "Ya (data latih)"),
+            ("deberta_nli_default", "Deep learning", "DeBERTa-v3 NLI, ambang 0,5", "Tidak"),
+            ("deberta_nli", "Deep learning", "DeBERTa-v3 NLI, ambang dari validation", "Hanya untuk ambang"),
+            ("qwen", "LLM", "Qwen3-8B zero-shot", "Tidak")):
+        rows.append([family, label, labelled, cell(st, key, "f_avg"), cell(se, key, "macro_f1")])
+    tables["methods"] = {"widths": [1300, 2700, 1580, 1600, 1600], "rows": rows}
 
     rows = [["Ukuran", "Bobot setara video [IK 95%]", "Gabungan komentar"]]
     for dim, label in (("D", "Penegasan D"), ("A", "Penegasan A")):

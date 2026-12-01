@@ -1,4 +1,4 @@
-"""Download the human-labelled TweetEval test splits used to evaluate the classifiers.
+"""Download the human-labelled TweetEval splits used to evaluate and compare the classifiers.
 
 Stance: SemEval-2016 Task 6 (five targets). Sentiment: SemEval-2017 Task 4.
 The dataset revision is pinned so every run reads the same files.
@@ -13,6 +13,6 @@ CONFIGS = ["stance_abortion", "stance_atheism", "stance_climate", "stance_femini
 
 if __name__ == "__main__":
     path = snapshot_download(REPO, repo_type="dataset", revision=REVISION,
-                             allow_patterns=[f"{c}/test-*.parquet" for c in CONFIGS] + ["README.md"],
+                             allow_patterns=[f"{c}/{s}-*.parquet" for c in CONFIGS for s in ("train", "validation", "test")] + ["README.md"],
                              local_dir=ROOT / "data/benchmarks/tweet_eval")
     print(path)

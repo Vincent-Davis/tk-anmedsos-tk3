@@ -144,9 +144,10 @@ class Doc:
                 p = el("p")
                 ppr = el("pPr")
                 ppr.append(el("pStyle", val="TableCell"))
-                ppr.append(el("ind", firstLine="0"))
                 if i < len(rows) - 1:
                     ppr.append(el("keepNext"))
+                ppr.append(el("ind", firstLine="0"))
+                ppr.append(el("jc", val="left"))  # justified short cells stretch word spacing
                 p.append(ppr)
                 rpr = el("rPr")
                 if i == 0:

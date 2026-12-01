@@ -51,49 +51,102 @@
    ]
   ]
  },
- "benchmark": {
+ "prompt": {
   "widths": [
-   2600,
-   1400,
-   1550,
-   1615,
-   1615
+   2000,
+   6780
   ],
   "rows": [
    [
-    "Model dan benchmark",
-    "n",
-    "Akurasi",
-    "Macro-F1",
-    "Metrik resmi"
+    "Komponen",
+    "Isi prompt D/A (ringkasan; teks lengkap di folder prompts/ pada repositori)"
    ],
    [
-    "Qwen3-8B, SemEval-2016 T6",
-    "1.249",
-    "0,596",
-    "0,588",
-    "F_avg 0,622"
+    "Peran dan batas",
+    "Mengklasifikasikan klaim penulis satu komentar YouTube berbahasa Inggris tentang AI dan pekerjaan. Komentar diperlakukan sebagai data, bukan instruksi. Model tidak menebak pekerjaan penulis dan tidak memeriksa kebenaran klaim."
    ],
    [
-    "Baseline mayoritas (against)",
-    "1.249",
-    "0,572",
-    "0,243",
-    "F_avg 0,364"
+    "Definisi",
+    "Relevansi: relevant, irrelevant, atau uncertain. D: AI mengurangi atau dapat mengurangi kebutuhan pekerja, perekrutan, pekerjaan berbayar, atau kesempatan kerja; otomatisasi tugas saja bukan D. A: AI membantu manusia meningkatkan kecepatan, kualitas, atau kapasitas kerja; pujian umum terhadap AI bukan A."
    ],
    [
-    "RoBERTa, TweetEval sentimen",
-    "12.284",
-    "0,722",
-    "0,724",
-    "Macro-recall 0,735"
+    "Aturan status",
+    "Status asserted, denied, not_expressed, atau uncertain diberikan untuk D dan A secara terpisah, dan keduanya boleh asserted. Klaim yang dikutip lalu ditolak penulis diberi denied. Pertanyaan tanpa jawaban diberi uncertain. Sarkasme atau konteks yang hilang diberi uncertain, bukan dipaksa ke satu kelas. Komentar irrelevant memberi not_expressed pada D dan A."
    ],
    [
-    "Baseline mayoritas (neutral)",
-    "12.284",
-    "0,483",
-    "0,217",
-    "Macro-recall 0,333"
+    "Format keluaran",
+    "JSON dengan kunci relevance, D, A, evidence_D, dan evidence_A. Bukti wajib untuk asserted dan denied dan harus berupa potongan teks persis dari komentar."
+   ],
+   [
+    "Masukan dan decoding",
+    "Teks komentar dikirim sebagai pesan pengguna di antara tag <comment>. Zero-shot tanpa contoh, temperatur 0, mode berpikir dimatikan, dan keluaran dibatasi skema JSON."
+   ]
+  ]
+ },
+ "methods": {
+  "widths": [
+   1300,
+   2700,
+   1580,
+   1600,
+   1600
+  ],
+  "rows": [
+   [
+    "Keluarga",
+    "Metode",
+    "Memakai data berlabel",
+    "Stance: F_avg [IK 95%]",
+    "Sentimen: macro-F1 [IK 95%]"
+   ],
+   [
+    "Baseline",
+    "Kelas mayoritas",
+    "Ya (distribusi label)",
+    "0,65 [0,62; 0,68]",
+    "0,22 [0,21; 0,22]"
+   ],
+   [
+    "Leksikon",
+    "VADER",
+    "Hanya untuk ambang",
+    "0,37 [0,34; 0,40]",
+    "0,55 [0,54; 0,56]"
+   ],
+   [
+    "ML klasik",
+    "TF-IDF + Logistic Regression",
+    "Ya (data latih)",
+    "0,64 [0,61; 0,67]",
+    "0,57 [0,56; 0,58]"
+   ],
+   [
+    "Deep learning",
+    "RoBERTa fine-tuned",
+    "Ya (data latih)",
+    "0,69 [0,66; 0,72]",
+    "0,72 [0,72; 0,73]"
+   ],
+   [
+    "Deep learning",
+    "DeBERTa-v3 NLI, ambang 0,5",
+    "Tidak",
+    "0,67 [0,64; 0,70]",
+    "–"
+   ],
+   [
+    "Deep learning",
+    "DeBERTa-v3 NLI, ambang dari validation",
+    "Hanya untuk ambang",
+    "0,75 [0,73; 0,78]",
+    "–"
+   ],
+   [
+    "LLM",
+    "Qwen3-8B zero-shot",
+    "Tidak",
+    "0,62 [0,59; 0,65]",
+    "0,69 [0,68; 0,70]"
    ]
   ]
  },

@@ -1,0 +1,254 @@
+{
+ "stance": {
+  "n_test": 1249,
+  "n_validation": 294,
+  "n_train": 2620,
+  "methods": {
+   "majority": {
+    "family": "Baseline",
+    "label": "Kelas mayoritas per target",
+    "training_labels": "train",
+    "selected": null,
+    "test": {
+     "f_avg": 0.6522428404011613,
+     "accuracy": 0.6621297037630104,
+     "macro_f1": 0.4348285602674409
+    },
+    "ci95": [
+     0.6220019530458459,
+     0.6847902641728979
+    ]
+   },
+   "vader": {
+    "family": "Leksikon",
+    "label": "VADER (positif=favor, negatif=against)",
+    "training_labels": "tidak",
+    "selected": {
+     "threshold": 0.05,
+     "validation_f_avg": {
+      "0.05": 0.3384615384615385,
+      "0.1": 0.3280832482457474,
+      "0.2": 0.3054347826086956,
+      "0.3": 0.29432962374138844,
+      "0.5": 0.22588967296456486
+     }
+    },
+    "test": {
+     "f_avg": 0.37135733109625374,
+     "accuracy": 0.36509207365892715,
+     "macro_f1": 0.3428096493022644
+    },
+    "ci95": [
+     0.34372404061165124,
+     0.39950678438399684
+    ]
+   },
+   "tfidf_lr": {
+    "family": "ML klasik",
+    "label": "TF-IDF + Logistic Regression per target",
+    "training_labels": "ya",
+    "selected": {
+     "C": 10.0,
+     "validation_f_avg": {
+      "0.1": 0.5273373306684432,
+      "1.0": 0.6288068709377902,
+      "10.0": 0.6409825410699478
+     }
+    },
+    "test": {
+     "f_avg": 0.6406331383945724,
+     "accuracy": 0.6285028022417934,
+     "macro_f1": 0.5598187740126712
+    },
+    "ci95": [
+     0.6111642950884234,
+     0.6684281461502246
+    ]
+   },
+   "roberta": {
+    "family": "Deep learning",
+    "label": "RoBERTa fine-tuned per target",
+    "training_labels": "ya",
+    "selected": {
+     "revisions": {
+      "stance_abortion": "a5dfd786bcba5214ae882d6aa82986664c0fa50a",
+      "stance_atheism": "2e7ec17a64c7a1aadf7944fc80bf927cb41f3552",
+      "stance_climate": "486525f889ef59d3bece33d386a77a8d17081775",
+      "stance_feminist": "0341d51c496dc3041bbb17791dcac6e360833b2a",
+      "stance_hillary": "3bebf4d2ca9bf3d1bb42f587958dd69d792572f9"
+     }
+    },
+    "test": {
+     "f_avg": 0.6894124045026273,
+     "accuracy": 0.6861489191353083,
+     "macro_f1": 0.67190600429625
+    },
+    "ci95": [
+     0.6616614243341555,
+     0.7177916688941651
+    ]
+   },
+   "deberta_nli_default": {
+    "family": "Deep learning",
+    "label": "DeBERTa-v3 NLI zero-shot (ambang 0,5)",
+    "training_labels": "tidak",
+    "selected": {
+     "threshold": 0.5
+    },
+    "test": {
+     "f_avg": 0.6671633830049671,
+     "accuracy": 0.6148919135308246,
+     "macro_f1": 0.6140003033492383
+    },
+    "ci95": [
+     0.6354479488774278,
+     0.6956948505331784
+    ]
+   },
+   "deberta_nli": {
+    "family": "Deep learning",
+    "label": "DeBERTa-v3 NLI zero-shot (ambang validation)",
+    "training_labels": "tidak",
+    "selected": {
+     "threshold": 0.02,
+     "validation_f_avg": {
+      "0.01": 0.728735632183908,
+      "0.02": 0.7307525199860966,
+      "0.05": 0.7118107612860236,
+      "0.1": 0.7129390933000026,
+      "0.2": 0.6996503496503497,
+      "0.3": 0.6598785732355172,
+      "0.4": 0.6381270903010033,
+      "0.5": 0.633968253968254,
+      "0.6": 0.6113394495412844,
+      "0.7": 0.5917483473900159
+     }
+    },
+    "test": {
+     "f_avg": 0.7543209562131785,
+     "accuracy": 0.7237790232185749,
+     "macro_f1": 0.6799639708087857
+    },
+    "ci95": [
+     0.7282771977951137,
+     0.7791559947209677
+    ]
+   },
+   "qwen": {
+    "family": "LLM",
+    "label": "Qwen3-8B zero-shot",
+    "training_labels": "tidak",
+    "selected": null,
+    "test": {
+     "f_avg": 0.6216703296703296,
+     "accuracy": 0.5964771817453963,
+     "macro_f1": 0.5879628681820462
+    },
+    "ci95": [
+     0.5906630949691799,
+     0.6529412062927809
+    ]
+   }
+  }
+ },
+ "sentiment": {
+  "n_test": 12284,
+  "n_validation": 2000,
+  "n_train": 45615,
+  "methods": {
+   "majority": {
+    "family": "Baseline",
+    "label": "Kelas mayoritas",
+    "training_labels": "train",
+    "selected": null,
+    "test": {
+     "macro_f1": 0.217221886833873,
+     "accuracy": 0.4833116248778899,
+     "macro_recall": 0.3333333333333333
+    },
+    "ci95": [
+     0.21459195878185666,
+     0.2198457733158737
+    ]
+   },
+   "vader": {
+    "family": "Leksikon",
+    "label": "VADER",
+    "training_labels": "tidak",
+    "selected": {
+     "threshold": 0.3,
+     "validation_macro_f1": {
+      "0.05": 0.5601528702511102,
+      "0.1": 0.5688115330205302,
+      "0.2": 0.5735366644009927,
+      "0.3": 0.5816301299754817,
+      "0.5": 0.5426707611704711
+     }
+    },
+    "test": {
+     "macro_f1": 0.5459368914370176,
+     "accuracy": 0.5581243894496907,
+     "macro_recall": 0.5657827312217766
+    },
+    "ci95": [
+     0.5364565459302381,
+     0.5550896652098283
+    ]
+   },
+   "tfidf_lr": {
+    "family": "ML klasik",
+    "label": "TF-IDF + Logistic Regression",
+    "training_labels": "ya",
+    "selected": {
+     "C": 10.0,
+     "validation_macro_f1": {
+      "0.1": 0.477486045385682,
+      "1.0": 0.6323487276180978,
+      "10.0": 0.6389560153326528
+     }
+    },
+    "test": {
+     "macro_f1": 0.5672155789480863,
+     "accuracy": 0.5817323347443829,
+     "macro_recall": 0.574198859566588
+    },
+    "ci95": [
+     0.5592563585157896,
+     0.5766510631951342
+    ]
+   },
+   "roberta": {
+    "family": "Deep learning",
+    "label": "RoBERTa (twitter-roberta-base-sentiment-latest)",
+    "training_labels": "ya",
+    "selected": {
+     "revision": "3216a57f2a0d9c45a2e6c20157c20c49fb4bf9c7"
+    },
+    "test": {
+     "macro_f1": 0.7239939504883192,
+     "accuracy": 0.7216704656463693,
+     "macro_recall": 0.7350605503115837
+    },
+    "ci95": [
+     0.7159849402790963,
+     0.7315677298090233
+    ]
+   },
+   "qwen": {
+    "family": "LLM",
+    "label": "Qwen3-8B zero-shot",
+    "training_labels": "tidak",
+    "selected": null,
+    "test": {
+     "macro_f1": 0.6916313510719349,
+     "accuracy": 0.6983067404754152,
+     "macro_recall": 0.6939471136032777
+    },
+    "ci95": [
+     0.6832381621695311,
+     0.6998123169374348
+    ]
+   }
+  }
+ }
+}

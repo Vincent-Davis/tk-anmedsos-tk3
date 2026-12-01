@@ -1,7 +1,8 @@
 """Generate the Kaggle notebook that runs Qwen3-8B on the TK3 inputs.
 
-Two kernels share one code path: a smoke probe (few rows) and the full run.
-Usage: python build_qwen_notebook.py {probe|full} <kaggle-account>   (always 2x NVIDIA T4)
+Three kernels share one code path: a smoke probe (few rows), the full stance run, and the
+zero-shot sentiment run on the TweetEval sentiment test split (method comparison).
+Usage: python build_qwen_notebook.py {probe|full|sentiment} <kaggle-account>   (always 2x NVIDIA T4)
 """
 import json
 import sys
@@ -43,6 +44,10 @@ if SMOKE:
     ids = corpus.comment_id.tolist()
     samples = {"unconstrained_500": ids[:10], "paraphrase_1000": ids[10:20]}
 text_by_id = dict(zip(corpus.comment_id, corpus.text))
+sent_path = IN / "tweeteval_sentiment_test.csv"
+sentiment = pd.read_csv(sent_path, dtype=str, keep_default_na=False) if sent_path.exists() else None
+if SMOKE and sentiment is not None:
+    sentiment = sentiment.sample(30, random_state=1)
 print({"corpus": len(corpus), "semeval": len(semeval), **{k: len(v) for k, v in samples.items()},
        "prompt_sha256": {k: hashlib.sha256(v.encode()).hexdigest()[:16] for k, v in PROMPTS.items()}})
 '''
@@ -92,6 +97,9 @@ DA_SCHEMA = {"type": "object", "properties": {
 STANCE_SCHEMA = {"type": "object", "properties": {
     "stance": {"enum": ["favor", "against", "none"]}, "evidence": {"type": "string"}},
     "required": ["stance", "evidence"], "additionalProperties": False}
+SENT_SCHEMA = {"type": "object", "properties": {
+    "sentiment": {"enum": ["positive", "negative", "neutral"]}, "evidence": {"type": "string"}},
+    "required": ["sentiment", "evidence"], "additionalProperties": False}
 QUOTES = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"'})
 
 def norm(s):
@@ -128,6 +136,13 @@ def validate_stance(raw, text):
     if set(v) != {"stance", "evidence"} or v["stance"] not in {"favor", "against", "none"}:
         raise ValueError("keys_or_enum")
     check_evidence(v, "evidence", v["stance"], text, {"favor", "against"})
+    return v
+
+def validate_sentiment(raw, text):
+    v = parse(raw)
+    if set(v) != {"sentiment", "evidence"} or v["sentiment"] not in {"positive", "negative", "neutral"}:
+        raise ValueError("keys_or_enum")
+    check_evidence(v, "evidence", v["sentiment"], text, {"positive", "negative"})
     return v
 
 def render(prompt, text, tag, prev=None):
@@ -194,6 +209,13 @@ run_task("corpus_paraphrase", sub, [PROMPTS["dA_paraphrase"]] * len(sub), DA_SCH
 print(json.dumps(META, indent=1))
 '''
 
+TASKS_SENTIMENT = r'''
+items = list(zip(sentiment.bench_id, sentiment.text))
+run_task("tweeteval_sentiment", items, [PROMPTS["tweeteval_sentiment"]] * len(items),
+         SENT_SCHEMA, validate_sentiment, "tweet")
+print(json.dumps(META, indent=1))
+'''
+
 
 def cell(src: str) -> dict:
     return {"cell_type": "code", "id": uuid.uuid4().hex[:8], "metadata": {},
@@ -202,11 +224,12 @@ def cell(src: str) -> dict:
 
 def build(mode: str, machine_shape: str, owner: str) -> Path:
     smoke = mode == "probe"
-    slug = "tk3-qwen-probe" if smoke else "tk3-qwen-stance"
-    title = "TK3 Qwen probe" if smoke else "TK3 Qwen stance"
+    slug, title, tasks = {"probe": ("tk3-qwen-probe", "TK3 Qwen probe", TASKS),
+                          "full": ("tk3-qwen-stance", "TK3 Qwen stance", TASKS),
+                          "sentiment": ("tk3-qwen-sentiment", "TK3 Qwen sentiment", TASKS_SENTIMENT)}[mode]
     folder = HERE / slug
     folder.mkdir(exist_ok=True)
-    nb = {"cells": [cell(f"SMOKE = {smoke}")] + [cell(s) for s in (SETUP, INPUTS, MODEL, RUNNER, TASKS)],
+    nb = {"cells": [cell(f"SMOKE = {smoke}")] + [cell(s) for s in (SETUP, INPUTS, MODEL, RUNNER, tasks)],
           "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
                        "language_info": {"name": "python"}},
           "nbformat": 4, "nbformat_minor": 5}

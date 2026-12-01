@@ -165,33 +165,7 @@ def figures(df: pd.DataFrame, an: pd.DataFrame, res: dict) -> None:
     fig.savefig(FIG / "fig_profiles_by_video.png")
     plt.close(fig)
 
-    # Figure: RQ3 estimate across specifications.
-    s = res["rq3"]["sensitivity"]
-    rows = [("Utama (bobot setara per video)", res["rq3"]["main"]["beta"], res["rq3"]["main"]["ci95"]),
-            ("Bobot per komentar", s["comment_weighted"], None),
-            ("Tanpa kontrol waktu dan panjang", s["video_FE_only_no_controls"], None),
-            ("Tanpa teks berulang", s["without_repeated_text"], None),
-            ("Keluarkan satu video (rentang)", None, [s["leave_one_video_out_min"], s["leave_one_video_out_max"]])]
-    for key, label in (("context_labour_impact", "Hanya video dampak pekerjaan"),
-                       ("context_professional_ai_use", "Hanya video penggunaan profesional")):
-        if key in s:
-            rows.append((f"{label} ({s[key]['videos']} video)", s[key]["beta"], s[key]["ci95"]))
-    fig, ax = plt.subplots(figsize=(5.8, 2.3))
-    for i, (label, b, interval) in enumerate(rows[::-1]):
-        if interval and b is None:  # leave-one-video-out range, not a confidence interval
-            ax.plot([interval[0] * 100, interval[1] * 100], [i, i], color=TEXT2, linewidth=1,
-                    marker="|", markersize=7)
-        elif interval:
-            ax.plot([interval[0] * 100, interval[1] * 100], [i, i], color=SERIES[0], linewidth=2)
-        if b is not None:
-            ax.plot(b * 100, i, "o", color=SERIES[0], markersize=5, markeredgecolor="white", markeredgewidth=1)
-    ax.axvline(0, color=TEXT2, linewidth=0.8)
-    ax.set_yticks(range(len(rows)), [r[0] for r in rows[::-1]])
-    ax.set_xlabel("Selisih peluang A ditegaskan bila D ditegaskan (poin persentase)")
-    ax.grid(axis="y", visible=False)
-    fig.tight_layout()
-    fig.savefig(FIG / "fig_rq3_specs.png")
-    plt.close(fig)
+    # The RQ3 specification figure is drawn by rq3_robustness.py, which adds the robustness rows.
 
     # Figure: polarity within each narrative profile.
     if "polarity" in res:
